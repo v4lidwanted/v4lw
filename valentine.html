@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      /* 🌟 Updated to purple gradient */
+      background: linear-gradient(135deg, #b389ff, #d7c5ff);
+
+      overflow: hidden;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 350px;
+      width: 90%;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      border-radius: 10px;
+      border: 2px solid #ff73a3;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 22px;
+      margin: 10px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    #yesBtn { background: #ff4d79; color: white; }
+    #noBtn { background: #ccc; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 20px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="container" id="page1">
+    <h2>Enter your name beautiful:</h2>
+    <input id="nameInput" placeholder="Your Name">
+    <br><br>
+    <button onclick="checkName()">Enter</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="container" id="page2" style="display:none;">
+    <h2>Naa, will you be my Valentine? ❤️</h2>
+    <button id="yesBtn" onclick="showMessage()">Yes</button>
+    <button id="noBtn" onclick="growYes()">No</button>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="container" id="page3" style="display:none;">
+    <h2>Greatt! ❤️</h2>
+    <p>You’re the best in the world, Naa. I love you so so much! Much more than you can imagine girll </p>
+  </div>
+
+  <script>
+    function checkName() {
+      let name = document.getElementById("nameInput").value.trim().toLowerCase();
+      if (name === "naa") {
+        document.getElementById("page1").style.display = "none";
+        document.getElementById("page2").style.display = "block";
+      } else {
+        alert("Hint: how have I saved your name on snapchat?");
+      }
+    }
+
+    function growYes() {
+      let yesBtn = document.getElementById("yesBtn");
+      let noBtn = document.getElementById("noBtn");
+
+      let size = parseInt(window.getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = (size + 8) + "px";
+      noBtn.innerHTML = "Please say yes!";
+    }
+
+    function showMessage() {
+      document.getElementById("page2").style.display = "none";
+      document.getElementById("page3").style.display = "block";
+    }
+
+    // Floating hearts
+    function makeHearts() {
+      for (let i = 0; i < 20; i++) {
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = 3 + Math.random() * 5 + "s";
+        h.style.fontSize = 15 + Math.random() * 25 + "px";
+        document.body.appendChild(h);
+      }
+    }
+    makeHearts();
+  </script>
+</body>
+</html>
+
